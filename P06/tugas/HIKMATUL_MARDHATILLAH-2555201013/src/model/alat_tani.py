@@ -10,6 +10,7 @@ class AlatTani:
     TARIF_MAKSIMUM: Final[int] = 5_000_000
     PERSEN_DENDA_HARIAN: Final[int] = 10
     PEMISAH_BARIS: Final[str] = ";"
+    JUMLAH_BAGIAN_CSV: Final[int] = 3
     _jumlah_terdaftar: int = 0
 
     def __init__(
@@ -69,10 +70,10 @@ class AlatTani:
         return cls._jumlah_terdaftar
 
     @classmethod
-    def dari_baris_csv(cls, baris: str) -> "AlatTani":
+    def dari_baris_csv(cls, baris: str) -> AlatTani:
         """Membuat alat dari satu baris pendataan."""
         bagian = baris.strip().split(cls.PEMISAH_BARIS)
-        if len(bagian) != 3:
+        if len(bagian) != cls.JUMLAH_BAGIAN_CSV:
             raise ValueError(
                 f"baris harus berisi 3 bagian, diterima {len(bagian)}: '{baris}'"
             )
@@ -118,3 +119,6 @@ class AlatTani:
 
     def __hash__(self) -> int:
         return hash(self._kode)
+
+
+
