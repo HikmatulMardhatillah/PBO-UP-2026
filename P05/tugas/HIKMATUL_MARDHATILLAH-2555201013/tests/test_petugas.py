@@ -1,13 +1,12 @@
 
 """Pengujian untuk model Petugas dan PeriodeTugas."""
 
-from datetime import date
 from dataclasses import FrozenInstanceError
+from datetime import date
 
 import pytest
-
-from src.model.petugas import Petugas
 from src.model.periode_tugas import PeriodeTugas
+from src.model.petugas import Petugas
 
 
 def test_identitas_petugas() -> None:
