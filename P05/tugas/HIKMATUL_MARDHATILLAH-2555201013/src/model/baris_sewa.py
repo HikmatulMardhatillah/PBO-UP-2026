@@ -51,9 +51,6 @@ class BarisSewa:
 
         return (
             f"{self._nama_alat:<30} "
-            f"{self._jumlah_hari:>2} hr Ã— "
+            f"{self._jumlah_hari:>2} hr × "
             f"{tarif:>10} = {subtotal:>12}"
         )
-
-
-

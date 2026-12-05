@@ -4,6 +4,7 @@ from src.model.alamat import Alamat
 from src.model.penyewa import Penyewa
 
 
+
 def test_identitas_penyewa() -> None:
     alamat = Alamat("Dusun I", "Kuok", "Kuok")
     penyewa = Penyewa("1234567890123456", "Budi", alamat, "08123456789")

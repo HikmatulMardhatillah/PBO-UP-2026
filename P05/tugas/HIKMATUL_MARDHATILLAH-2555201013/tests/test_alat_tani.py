@@ -11,7 +11,7 @@ def test_biaya_sewa_tiga_hari() -> None:
 
 def test_keterangan_alat() -> None:
     alat = AlatTani("TR-01", "Traktor Roda Dua", 150000)
-    assert alat.keterangan() == "[TR-01] Traktor Roda Dua " + chr(8212) + " Rp150.000/hari"
+    assert alat.keterangan() == "[TR-01] Traktor Roda Dua — Rp150.000/hari"
 
 
 def test_dua_objek_punya_data_sendiri() -> None:
@@ -29,15 +29,13 @@ def test_biaya_sewa_satu_hari() -> None:
 def test_kode_bersifat_baca_saja() -> None:
     alat = AlatTani("TR-01", "Traktor", 150000)
     with pytest.raises(AttributeError):
-        atribut = "kode"
-        setattr(alat, atribut, "TR-02")
+        setattr(alat, "kode", "TR-02")
 
 
 def test_nama_bersifat_baca_saja() -> None:
     alat = AlatTani("TR-01", "Traktor", 150000)
     with pytest.raises(AttributeError):
-        atribut = "nama"
-        setattr(alat, atribut, "Pompa")
+        setattr(alat, "nama", "Pompa")
 
 
 def test_tarif_dapat_diubah() -> None:
@@ -109,6 +107,3 @@ def test_hari_terlambat_negatif_ditolak() -> None:
     alat = AlatTani("TR-93", "Traktor Uji", 150_000)
     with pytest.raises(ValueError):
         alat.denda_keterlambatan(-1)
-
-
-

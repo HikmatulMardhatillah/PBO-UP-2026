@@ -65,7 +65,3 @@ class Penyewa:
         if self._telepon == "-":
             return f"{self._nama} belum mencantumkan nomor telepon"
         return f"{self._nama} dapat dihubungi di {self._telepon}"
-
-
-
-
