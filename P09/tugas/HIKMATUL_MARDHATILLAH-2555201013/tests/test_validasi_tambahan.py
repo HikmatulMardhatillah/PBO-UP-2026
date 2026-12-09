@@ -2,14 +2,13 @@
 """Tes tambahan untuk validasi dan perilaku AlatTani."""
 
 import pytest
-
 from src.model.alat_tani import AlatTani
 
 
 class AlatTaniUji(AlatTani):
     """Kelas konkret untuk pengujian validasi."""
 
-    def biaya_tambahan(self, jumlah_hari: int) -> int:
+    def biaya_tambahan(self, _jumlah_hari: int) -> int:
         """Mengembalikan biaya tambahan nol."""
         return 0
 
@@ -41,13 +40,13 @@ def test_nama_dapat_diakses() -> None:
 def test_kode_tidak_memiliki_setter() -> None:
     alat = AlatTaniUji("A23", "Traktor", 100_000)
     with pytest.raises(AttributeError):
-        setattr(alat, "kode", "A24")
+        alat.kode = "A24"  # type: ignore[misc]
 
 
 def test_nama_tidak_memiliki_setter() -> None:
     alat = AlatTaniUji("A25", "Pompa", 75_000)
     with pytest.raises(AttributeError):
-        setattr(alat, "nama", "Nama Baru")
+        alat.nama = "Nama Baru"  # type: ignore[misc]
 
 
 def test_tarif_minimum_diterima() -> None:

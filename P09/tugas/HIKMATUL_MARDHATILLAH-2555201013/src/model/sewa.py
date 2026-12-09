@@ -44,7 +44,7 @@ class Sewa:
     def ubah_status(self, status: StatusSewa) -> None:
         """Mengubah status transaksi."""
         if not isinstance(status, StatusSewa):
-            raise ValueError("status harus berupa StatusSewa")
+            raise TypeError("status harus berupa StatusSewa")
         self._status = status
 
     def tambah_alat(self, alat: Sewaan, jumlah_hari: int) -> None:
@@ -82,4 +82,3 @@ class Sewa:
             f"{garis}\n{isi}\n{garis}\n"
             f"{'TOTAL':<47}{total:>21}"
         )
-

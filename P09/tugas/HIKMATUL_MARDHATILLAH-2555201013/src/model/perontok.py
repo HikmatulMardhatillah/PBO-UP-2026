@@ -10,7 +10,7 @@ class Perontok(AlatTani):
         """Menetapkan masa sewa minimal dua hari."""
         return max(jumlah_hari, self.MINIMUM_HARI_SEWA)
 
-    def biaya_tambahan(self, jumlah_hari: int) -> int:
+    def biaya_tambahan(self, _jumlah_hari: int) -> int:
         """Mesin perontok tidak memiliki biaya tambahan."""
         return 0
 

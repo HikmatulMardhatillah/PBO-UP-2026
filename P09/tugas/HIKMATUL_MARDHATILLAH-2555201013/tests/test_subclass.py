@@ -2,7 +2,6 @@
 """Pengujian untuk subclass alat tani."""
 
 import pytest
-
 from src.model.perontok import Perontok
 from src.model.pompa_air import PompaAir
 from src.model.traktor import Traktor

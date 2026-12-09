@@ -2,14 +2,13 @@
 """Pengujian untuk model AlatTani."""
 
 import pytest
-
 from src.model.alat_tani import AlatTani
 
 
 class AlatTaniUji(AlatTani):
     """Kelas konkret untuk menguji perilaku dasar AlatTani."""
 
-    def biaya_tambahan(self, jumlah_hari: int) -> int:
+    def biaya_tambahan(self, _jumlah_hari: int) -> int:
         """Tidak ada biaya tambahan pada alat uji."""
         return 0
 
@@ -56,7 +55,7 @@ def test_denda_tidak_boleh_minus() -> None:
 
 def test_keterangan() -> None:
     alat = AlatTaniUji("A05", "Traktor", 100_000)
-    assert alat.keterangan() == "[A05] Traktor — Rp100.000/hari"
+    assert alat.keterangan() == "[A05] Traktor \u2014 Rp100.000/hari"
 
 
 def test_str() -> None:
