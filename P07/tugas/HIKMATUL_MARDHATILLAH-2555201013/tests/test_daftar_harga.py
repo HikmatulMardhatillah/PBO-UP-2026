@@ -1,4 +1,4 @@
-﻿"""Pengujian DaftarHarga."""
+"""Pengujian DaftarHarga."""
 
 import pytest
 from src.model.alat_tani import AlatTani
@@ -82,4 +82,3 @@ def test_termurah_berubah_untuk_jangka_waktu_berbeda() -> None:
     )
     assert daftar.termurah(1).kode == "PA-01"
     assert daftar.termurah(3).kode == "PR-01"
-

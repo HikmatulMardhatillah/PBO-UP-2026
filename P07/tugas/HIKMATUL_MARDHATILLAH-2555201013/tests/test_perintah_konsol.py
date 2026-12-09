@@ -1,4 +1,4 @@
-﻿"""Pengujian perintah konsol."""
+"""Pengujian perintah konsol."""
 
 from src.ui.perintah_konsol import jalankan_perintah
 
@@ -22,17 +22,17 @@ def test_perintah_tidak_dikenal() -> None:
 def test_perintah_tidak_peduli_huruf() -> None:
     assert jalankan_perintah(" DAFTAR ") == "Menampilkan daftar alat."
 
-def test_perintah_kosong():
+def test_perintah_kosong() -> None:
     assert jalankan_perintah("") == "Perintah tidak dikenal."
 
 
-def test_perintah_spasi_saja():
+def test_perintah_spasi_saja() -> None:
     assert jalankan_perintah("   ") == "Perintah tidak dikenal."
 
 
-def test_perintah_total_huruf_besar():
+def test_perintah_total_huruf_besar() -> None:
     assert jalankan_perintah("TOTAL") == "Menampilkan total biaya."
 
 
-def test_perintah_keluar_dengan_spasi():
+def test_perintah_keluar_dengan_spasi() -> None:
     assert jalankan_perintah(" keluar ") == "Program selesai."

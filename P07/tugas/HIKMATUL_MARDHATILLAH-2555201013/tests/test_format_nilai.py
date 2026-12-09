@@ -1,4 +1,4 @@
-﻿"""Pengujian format_nilai."""
+"""Pengujian format_nilai."""
 
 from src.format_nilai import format_nilai
 
