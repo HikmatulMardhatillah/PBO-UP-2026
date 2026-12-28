@@ -1,4 +1,4 @@
-﻿"""Tes tambahan untuk validasi dan perilaku AlatTani."""
+"""Tes tambahan untuk validasi dan perilaku AlatTani."""
 
 import pytest
 from src.model.alat_tani import AlatTani
