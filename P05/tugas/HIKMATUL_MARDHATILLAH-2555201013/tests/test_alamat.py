@@ -2,7 +2,6 @@
 """Pengujian untuk kelas Alamat."""
 
 import pytest
-
 from src.model.alamat import Alamat
 
 
@@ -29,4 +28,8 @@ def test_kecamatan_kosong_ditolak() -> None:
 def test_alamat_tidak_bisa_diubah() -> None:
     alamat = Alamat("Dusun I", "Kuok", "Kuok")
     with pytest.raises(AttributeError):
-        setattr(alamat, "desa", "Salo")
+        atribut = "desa"
+        setattr(alamat, atribut, "Salo")
+
+
+
