@@ -99,3 +99,11 @@ def test_csv_invalid() -> None:
 
     with pytest.raises(ValueError):
         AlatTani.dari_baris_csv("A14;Traktor;abc")
+
+def test_alat_tani_sebagai_kunci_dict() -> None:
+    alat1 = AlatTani("A15", "Traktor", 100_000)
+    alat2 = AlatTani("A15", "Traktor berbeda", 200_000)
+
+    data_sewa = {alat1: 3}
+
+    assert data_sewa[alat2] == 3
